@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add a New Book - EspritBook BackOffice</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #1f3a93;
+      --secondary-color: #d52b1e;
+      --text-color: #333;
+      --light-bg: #f8f9fa;
+      --border-color: #e0e0e0;
+      --success-color: #4CAF50;
+      --danger-color: #d32f2f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-color);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: white;
+      border-right: 1px solid var(--border-color);
+      padding: 30px 20px;
+      min-height: 100vh;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .sidebar-logo {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sidebar-logo i {
+      font-size: 32px;
+      color: var(--primary-color);
+    }
+
+    .nav-item {
+      margin-bottom: 10px;
+    }
+
+    .nav-link {
+      color: var(--text-color);
+      padding: 12px 15px;
+      border-radius: 5px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .nav-link i {
+      margin-right: 10px;
+      width: 20px;
+    }
+
+    /* Top Header */
+    .top-header {
+      background: white;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    /* Form Container */
+    .form-wrapper {
+      padding: 40px 20px;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-card h1 {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-card h1 i {
+      margin-right: 15px;
+      font-size: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-control,
+    .form-select {
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 14px;
+      background-color: #f9f9f9;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      background-color: white;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(31, 58, 147, 0.25);
+      outline: none;
+    }
+
+    .form-control::placeholder {
+      color: #999;
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--danger-color);
+      background-color: #fff5f5;
+    }
+
+    .form-control.is-valid,
+    .form-select.is-valid {
+      border-color: var(--success-color);
+      background-color: #f5fff5;
+    }
+
+    .form-select.is-invalid {
+      border-color: var(--danger-color);
+      background-color: #fff5f5;
+    }
+
+    /* Radio Group */
+    .language-group {
+      margin-top: 8px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 30px;
+      margin-top: 8px;
+    }
+
+    .radio-group label {
+      margin-bottom: 0;
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .form-check-input {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      cursor: pointer;
+      border: 2px solid var(--border-color);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    /* Feedback Messages */
+    .feedback-error {
+      color: var(--danger-color);
+      font-size: 13px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .feedback-success {
+      color: var(--success-color);
+      font-size: 13px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      background-color: var(--success-color);
+      color: white;
+      padding: 12px 40px;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 15px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-submit:hover {
+      background-color: #45a049;
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn-submit i {
+      margin-right: 10px;
+    }
+
+    /* Global Success Alert */
+    #globalSuccessAlert {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    #globalSuccessAlert i {
+      margin-right: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .form-card {
+        padding: 25px;
+      }
+
+      .form-card h1 {
+        font-size: 24px;
+      }
+
+      .radio-group {
+        gap: 20px;
+      }
+
+      .sidebar {
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-3 sidebar">
+        <div class="sidebar-logo">
+          <a href="index.html">
+            <i class="fas fa-book"></i>
+          </a>
+        </div>
+        <nav class="nav flex-column">
+          <a href="#" class="nav-link active">
+            <i class="fas fa-plus-circle"></i>
+            <span>Add Book</span>
+          </a>
+          <a href="#" class="nav-link">
+            <i class="fas fa-list"></i>
+            <span>Books List</span>
+          </a>
+          <a href="#" class="nav-link">
+            <i class="fas fa-users"></i>
+            <span>Authors</span>
+          </a>
+          <a href="#" class="nav-link">
+            <i class="fas fa-tags"></i>
+            <span>Categories</span>
+          </a>
+          <a href="#" class="nav-link">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="nav-link">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-9">
+        <!-- Top Header -->
+        <div class="top-header">
+          <div class="container-fluid">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <h2 class="header-title"><i class="fas fa-plus-circle"></i> Add a New Book</h2>
+              </div>
+              <div class="col-md-6 text-end">
+                <span style="color: #999; font-size: 14px;">Welcome back, Admin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="form-wrapper">
+          <div class="form-card">
+            <h1><i class="fas fa-book-plus"></i> Add a New Book</h1>
+
+            <!-- Global Success Alert -->
+            <div id="globalSuccessAlert">
+              <i class="fas fa-check-circle"></i> <span></span>
+            </div>
+
+            <!-- Form -->
+            <form id="addBookForm" novalidate>
+
+              <!-- Title -->
+              <div class="form-group">
+                <label for="title" class="form-label">Title *</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter book title" required>
+              </div>
+
+              <!-- Author -->
+              <div class="form-group">
+                <label for="author" class="form-label">Author *</label>
+                <input type="text" class="form-control" id="author" name="author" placeholder="Enter author's name" required>
+              </div>
+
+              <!-- Publication Date -->
+              <div class="form-group">
+                <label for="pubDate" class="form-label">Publication Date *</label>
+                <input type="date" class="form-control" id="pubDate" name="pubDate" required>
+              </div>
+
+              <!-- Language -->
+              <div class="form-group">
+                <label class="form-label">Language *</label>
+                <div class="language-group">
+                  <div class="radio-group">
+                    <label>
+                      <input type="radio" class="form-check-input" name="language" value="AN" checked>
+                      English (AN)
+                    </label>
+                    <label>
+                      <input type="radio" class="form-check-input" name="language" value="FR">
+                      Français (FR)
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="form-group">
+                <label for="status" class="form-label">Status *</label>
+                <select class="form-select" id="status" name="status" required>
+                  <option value="">Select status...</option>
+                  <option value="Available">Available (Disponible)</option>
+                  <option value="Unavailable">Unavailable (Indisponible)</option>
+                </select>
+              </div>
+
+              <!-- Number of Copies -->
+              <div class="form-group">
+                <label for="copies" class="form-label">Number of Copies *</label>
+                <input type="number" class="form-control" id="copies" name="copies" placeholder="Enter number of copies" min="1" required>
+              </div>
+
+              <!-- Category -->
+              <div class="form-group">
+                <label for="category" class="form-label">Category *</label>
+                <select class="form-select" id="category" name="category" required>
+                  <option value="">Select category...</option>
+                  <option value="Science">Science</option>
+                  <option value="Literature">Literature</option>
+                  <option value="Technology">Technology</option>
+                  <option value="History">History</option>
+                  <option value="Arts">Arts</option>
+                </select>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn-submit">
+                <i class="fas fa-check"></i> Add Book
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Form Validator JS (with addEventListener) -->
+  <script src="formValidator.js"></script>
+  
+  <!-- Dynamic Validation JS (keyup, blur, change events) -->
+  <script src="dynamicValidation.js"></script>
+  
+  <!-- Legacy addBook JS (onClick method) -->
+  <script src="addBook.js"></script>
+</body>
+</html>

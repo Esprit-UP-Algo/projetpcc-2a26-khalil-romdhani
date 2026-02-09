@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>EspritBook University Library</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #1f3a93;
+      --secondary-color: #d52b1e;
+      --text-color: #333;
+      --light-bg: #f8f9fa;
+      --border-color: #e0e0e0;
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      color: var(--text-color); 
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    .header-top {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 12px 0;
+      font-size: 14px;
+    }
+
+    .header-top a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    .header-top a:hover {
+      color: var(--secondary-color);
+    }
+
+    .header-main {
+      padding: 20px 0;
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .nav-link {
+      color: var(--primary-color) !important;
+      font-weight: 500;
+      margin: 0 15px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--secondary-color) !important;
+    }
+
+    .nav-link.active {
+      color: var(--secondary-color) !important;
+      border-bottom: 3px solid var(--secondary-color);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #2a4ba0 100%);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .hero-section h1 {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero-section p {
+      font-size: 18px;
+      margin-bottom: 0;
+    }
+
+    /* Digital Collections */
+    .collections {
+      padding: 60px 0;
+      background-color: var(--light-bg);
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--secondary-color);
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .book-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .book-card-body {
+      padding: 20px;
+    }
+
+    .book-card-body h5 {
+      color: var(--primary-color);
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 60px 0;
+    }
+
+    .about-section h2 {
+      color: var(--primary-color);
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 60px 0;
+      background-color: var(--light-bg);
+    }
+
+    .contact-section h2 {
+      color: var(--primary-color);
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .contact-info p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .contact-email {
+      color: var(--secondary-color);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--secondary-color);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 32px;
+      }
+
+      .nav-link {
+        margin: 10px 0;
+      }
+
+      .book-card img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Top -->
+  <div class="header-top">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <div>
+            <span>Welcome to EspritBook University Library</span>
+          </div>
+        </div>
+        <div class="col-md-6 text-end">
+          <a href="#">My Account</a>
+          <a href="#">My Library</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Main -->
+  <header class="header-main">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-3">
+          <div class="logo">
+            <a href="index.html"><img src="images/logoEspritBook.png" alt="EspritBook Logo"></a>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <nav class="navbar navbar-expand-lg navbar-light">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#collections">Library</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>EspritBook University Library</h1>
+          <p>Knowledge for Students, Researchers, and Faculty Members</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital Collections -->
+  <section id="collections" class="collections">
+    <div class="container">
+      <h2 class="section-title">Digital Collections</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="book-card">
+            <img src="images/product-item1.jpg" alt="Simple Way Of Piece Life">
+            <div class="book-card-body">
+              <h5>Simple Way Of Piece Life</h5>
+              <p class="text-muted">Explore life's simplicity</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="book-card">
+            <img src="images/product-item2.jpg" alt="Great Travel At Desert">
+            <div class="book-card-body">
+              <h5>Great Travel At Desert</h5>
+              <p class="text-muted">Adventure awaits you</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="book-card">
+            <img src="images/product-item3.jpg" alt="The Lady Beauty Scarlett">
+            <div class="book-card-body">
+              <h5>The Lady Beauty Scarlett</h5>
+              <p class="text-muted">A timeless classic</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="book-card">
+            <img src="images/product-item4.jpg" alt="Once Upon A Time">
+            <div class="book-card-body">
+              <h5>Once Upon A Time</h5>
+              <p class="text-muted">Stories for everyone</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h2>About</h2>
+          <p>EspritBook University Library is dedicated to supporting students and researchers by providing access to academic resources, digital collections, and study spaces. Our mission is to foster learning, innovation, and knowledge sharing within the academic community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h2>Contact</h2>
+          <div class="row mt-4">
+            <div class="col-md-8 offset-md-2">
+              <div class="contact-info">
+                <p><strong>For inquiries, assistance, or research support, you can contact us at:</strong></p>
+                <p><a href="mailto:library@esprit.tn" class="contact-email">library@esprit.tn</a></p>
+                <hr>
+                <p><strong>Esprit University Library</strong><br>
+                1, 2 rue André Ampère - 2083<br>
+                Technological Pole - El Ghazala</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 EspritBook University Library - All Rights Reserved</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
